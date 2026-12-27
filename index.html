@@ -1,9 +1,6 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta name="robots" content="noindex">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10202f">
@@ -11,6 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Touchdown">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Touchdown</title>
 <style>
 /* required styles */
@@ -829,7 +829,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #5b9bd5;outlin
 .ph{position:relative;width:76px;height:76px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph button{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:12px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px;line-height:1;padding:0}
-.sw{display:flex;gap:10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
 .sw button{width:38px;height:38px;border-radius:19px;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);background:var(--c);padding:0}
 .sw button.on{box-shadow:0 0 0 3px var(--ink)}
 .list-it{display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 12px;width:100%;text-align:right}
@@ -839,7 +839,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #5b9bd5;outlin
 .list-it small{display:block;color:var(--ink-2);font-size:12px}
 
 /* draw bar */
-#drawBar{position:fixed;z-index:25;min-height:68px;bottom:calc(10px + var(--sb));left:max(8px,var(--sl));right:max(8px,var(--sr));display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:14px;padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+#drawBar{position:fixed;z-index:25;flex-wrap:wrap;min-height:68px;bottom:calc(10px + var(--sb));left:max(8px,var(--sl));right:max(8px,var(--sr));display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:14px;padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 #drawBar[hidden]{display:none}
 #drawBar .sw button{width:34px;height:34px}
 
@@ -848,6 +848,9 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #5b9bd5;outlin
 .coord-now{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:17px}
 .mini{height:34px;border:1px solid var(--line);border-radius:17px;background:#e9eef2;padding:0 12px;font-size:13px;font-weight:500}
 details.allp summary{cursor:pointer;font-weight:500;font-size:14px;min-height:36px;display:flex;align-items:center}
+.mini.ico{width:40px;height:40px;border-radius:20px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.mini.ico svg{width:20px;height:20px}
+.mini.ico.on{background:var(--steel);border-color:var(--steel);color:#fff}
 #cAll{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 #meBox{position:fixed;z-index:21;top:calc(60px + var(--st));left:calc(72px + var(--sl));right:max(8px,var(--sr));display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border-radius:14px;padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.35);font-size:17px}
 #meBox[hidden]{display:none}
@@ -871,6 +874,9 @@ details.gen summary{min-height:48px;display:flex;align-items:center;font-weight:
 .lbl:before{display:none}
 .mlbl{background:var(--amber);color:var(--amber-ink);border:0;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.5);font:700 12px/1.3 Heebo,sans-serif;padding:2px 7px;white-space:nowrap}
 .mlbl:before{display:none}
+.glbl{pointer-events:none}
+.glbl span{position:absolute;left:0;top:0;color:#1a73e8;font:700 13px/1.2 Heebo,sans-serif;direction:rtl;text-align:center;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.glbl small{display:block;font-size:10px}
 .hdl{display:flex;align-items:center;justify-content:center}
 .hdl b{display:block;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--amber);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.5)}
 .hdl.c b{background:var(--amber);width:30px;height:30px;border-color:#fff;position:relative}
@@ -904,7 +910,7 @@ details.gen summary{min-height:48px;display:flex;align-items:center;font-weight:
   <div class="pill" id="gps"><i></i><span>מאתר מיקום</span></div>
 </header>
 
-<div id="meBox" hidden><span class="mono" id="meTxt"></span><span class="row"><button class="mini" id="meCopy">העתק</button></span></div>
+<div id="meBox" hidden><span class="mono" id="meTxt"></span><span class="row"><button class="mini ico" id="meCopy" aria-label="העתק נ״צ"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg></button></span></div>
 
 <div id="drawBar" hidden>
   <div class="sw" id="drawColors"></div>
@@ -1008,12 +1014,15 @@ const ICON={
   pin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
   share:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
   save:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/></svg>',
+  edit:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>',
   open:'<svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>'
 };
 
 /* ---------- pictograms ---------- */
 const PLANE='M12 2c.7 0 1.2.6 1.2 1.3V9l8 4.5V16l-8-2.4v4l2.3 1.7V22L12 21l-3.5 1v-1.7l2.3-1.7v-4L2.8 16v-2.5l8-4.5V3.3C10.8 2.6 11.3 2 12 2z';
 const IC={
+  refline:'<path d="M5 19L19 5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/>',
   runway:'<rect x="7.5" y="2.5" width="9" height="19" rx="1"/><path d="M12 5.5v2.5M12 10.5v3M12 16v2.5"/>',
   taxi:'<path d="M4 21V10a6 6 0 016-6h10"/><path d="M10 21v-10a1 1 0 011-1h9"/>',
   link:'<path d="M2 5h20M2 19h20M9 5v14M15 5v14"/>',
@@ -1121,7 +1130,8 @@ const TYPES={
   apron:{name:'רחבת חנייה',stroke:'#c9a7ff',fa:.3,L:120,W:80},
   problem:{name:'אזור בעייתי',stroke:'#ff5252',fa:.35,dash:'8 6',L:30,W:30},
   free:{name:'צורה חופשית',stroke:'#7cf29a',fa:.28,L:50,W:50},
-  soilzone:{name:'אזור קרקע',stroke:'#d9a066',fa:.3,L:50,W:50,layer:'soil'}
+  soilzone:{name:'אזור קרקע',stroke:'#d9a066',fa:.3,L:50,W:50,layer:'soil'},
+  refline:{name:'קו ייחוס',stroke:'#ff9100',fa:0,dash:'14 8',L:500,W:0}
 };
 const MARKS={
   pit:{name:'בור',ch:'ב',color:'#d32f2f',legacy:true},
@@ -1134,7 +1144,17 @@ const MARKS={
   other:{name:'נקודה',ch:'•',color:'#c77f00'},
   soilpt:{name:'נקודת בדיקת קרקע',ch:'ק',color:'#7a4a1d',layer:'soil'}
 };
-const DRAW_COLORS=['#ff5252','#ffd23f','#ffffff','#4fc3f7'];
+const COLORS=['#ffffff','#ffd23f','#ff9100','#ff5252','#4fc3f7','#111111'];
+const DRAW_COLORS=['#ff5252','#ffd23f','#ffffff','#4fc3f7','#ff9100','#111111'];
+const isRef=f=>f.type==='refline';
+const defColor=f=>f.kind==='shape'?TYPES[f.type].stroke:'#ffffff';
+const colorOf=f=>f.color||(f.kind==='shape'?TYPES[f.type].stroke:MARKS[f.type].color);
+const casingOf=c=>c==='#111111'?'#ffffff':'#0b1620';
+const inkOn=c=>c==='#111111'||c==='#ff5252'?'#ffffff':'#10202f';
+function swatches(f){
+  const list=f.kind==='draw'?DRAW_COLORS:[defColor(f),...COLORS.filter(c=>c!==defColor(f))];
+  return `<div class="grp-t">צבע</div><div class="sw" id="fColors">${list.map((c,i)=>{const val=f.kind!=='draw'&&!i?'':c;return `<button style="--c:${c}" data-col="${val}" class="${val===(f.color||'')?'on':''}" aria-label="צבע"></button>`;}).join('')}</div>`;
+}
 
 /* ---------- state ---------- */
 const newId=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1352,11 +1372,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();}
 const cur=()=>S.features.find(f=>f.id===UI.sel)||null;
 function tipText(f){
   if(isFree(f))return `<b>${esc(f.label)}</b><br>${areaTxt(f)}`;
+  if(isRef(f))return `<b>${esc(f.label)}</b><br><bdi dir="ltr">${fmt(f.L)} m · ${pad3(magOf(f))}°</bdi>`;
   const d=f.shape==='trap'?`${fmt(f.L)}×${fmt(f.W)}/${fmt(f.W2)}`:`${fmt(f.L)}×${fmt(f.W)}`;
   return `<b>${esc(f.label)}</b><br><bdi dir="ltr">${d} · ${pad3(magOf(f))}°</bdi>`;
 }
 function markIcon(f,sel){
-  return L.divIcon({className:'mk'+(sel?' sel':''),html:`<b>${svgI(f.type==='pit'?'pitn':f.type)}</b>`,iconSize:[44,44],iconAnchor:[22,22]});
+  const st=f.color?` style="background:${f.color};color:${inkOn(f.color)};border-color:${inkOn(f.color)}"`:'';
+  return L.divIcon({className:'mk'+(sel?' sel':''),html:`<b${st}>${svgI(f.type==='pit'?'pitn':f.type)}</b>`,iconSize:[44,44],iconAnchor:[22,22]});
+}
+function recolor(f){
+  const l=LY[f.id];if(!l)return;
+  if(f.kind==='marker'){l.mk.setIcon(markIcon(f,UI.sel===f.id));return;}
+  const c=f.kind==='draw'?f.color:colorOf(f);
+  l.poly.setStyle(f.kind==='shape'?{color:c,fillColor:c}:{color:c});l.casing.setStyle({color:casingOf(c)});
 }
 function unrender(id){const l=LY[id];if(!l)return;if(l.grp)map.removeLayer(l.grp);if(l.mk)map.removeLayer(l.mk);delete LY[id];}
 function render(f){
@@ -1366,13 +1394,19 @@ function render(f){
   const dim=false;
   if(f.kind==='shape'){
     const t=TYPES[f.type];
-    const casing=L.polygon(f.pts,{color:'#0b1620',weight:6,opacity:dim?.15:.55,fill:false,interactive:false});
-    const poly=L.polygon(f.pts,{color:t.stroke,weight:dim?2:3,opacity:dim?.5:1,fillColor:t.stroke,fillOpacity:dim?.06:t.fa,dashArray:t.dash||null,interactive:!dim,bubblingMouseEvents:false});
+    const c=colorOf(f);
+    const casing=L.polygon(f.pts,{color:casingOf(c),weight:6,opacity:dim?.15:.55,fill:false,interactive:false});
+    const poly=L.polygon(f.pts,{color:c,weight:dim?2:3,opacity:dim?.5:1,fillColor:c,fillOpacity:dim?.06:t.fa,dashArray:t.dash||null,interactive:!dim,bubblingMouseEvents:false});
     if(!dim)poly.bindTooltip(tipText(f),{permanent:true,direction:'center',className:'lbl'});
     poly.on('click',()=>{if(!UI.draw&&!M.on)select(f.id,true);});
     LY[f.id]={casing,poly,grp:L.layerGroup([casing,poly]).addTo(map)};
+    if(isRef(f)){ // a 3px line is hard to tap: wide invisible hit area
+      const hit=L.polygon(f.pts,{weight:26,opacity:0,fill:false,bubblingMouseEvents:false});
+      hit.on('click',e=>{if(M.on){measAdd(e.latlng);return;}if(!UI.draw)select(f.id,true);});
+      LY[f.id].hit=hit;LY[f.id].grp.addLayer(hit);
+    }
   }else if(f.kind==='draw'){
-    const casing=L.polyline(f.pts,{color:'#0b1620',weight:7,opacity:dim?.15:.5,interactive:false});
+    const casing=L.polyline(f.pts,{color:casingOf(f.color),weight:7,opacity:dim?.15:.5,interactive:false});
     const line=L.polyline(f.pts,{color:f.color,weight:4,opacity:dim?.4:1,interactive:!dim,bubblingMouseEvents:false});
     line.on('click',()=>{if(!UI.draw&&!M.on)select(f.id,true);});
     LY[f.id]={casing,poly:line,grp:L.layerGroup([casing,line]).addTo(map)};
@@ -1389,6 +1423,7 @@ function renderAll(){
   Object.keys(LY).forEach(unrender); handles.clearLayers();
   S.features.forEach(render);
   $('#projText').textContent=S.name;
+  updateGuide();
 }
 
 /* ---------- selection & handles ---------- */
@@ -1475,9 +1510,11 @@ function showHandles(f){
   handles.clearLayers(); H={v:[],m:[],c:null,r:null,line:null};
   if(f.kind!=='shape')return;
   H.line=L.polyline([frontMid(f),frontMid(f)],{color:'#fff',weight:2,dashArray:'4 4',interactive:false}).addTo(handles);
-  f.pts.forEach((p,i)=>{
+  (isRef(f)?[f.pts[0],f.pts[2]]:f.pts).forEach((p,i)=>{
     const m=L.marker(p,{draggable:true,icon:hIcon('v'),keyboard:false,zIndexOffset:900}).addTo(handles);
-    m.on('drag',e=>{f.pin=null;f.pts[i]=a2(e.target.getLatLng());f.edited=true;geomLive(f,'v');});
+    m.on('drag',e=>{f.pin=null;const n=a2(e.target.getLatLng());
+      if(isRef(f)){const j=i?2:0;f.pts[j]=n;f.pts[j+1]=n.slice();}else{f.pts[i]=n;f.edited=true;}
+      geomLive(f,'v');});
     m.on('dragend',()=>geomEnd(f));
     H.v.push(m);
   });
@@ -1508,8 +1545,9 @@ function geomLive(f,src){
   if(src!=='m'&&H.m)H.m.forEach((m,i)=>m.setLatLng(mid(f.pts[i],f.pts[(i+1)%f.pts.length])));
   if(src==='v'){f.c=cen(f.pts);deriveDims(f);}
   const l=LY[f.id];
-  l.poly.setLatLngs(f.pts);l.casing.setLatLngs(f.pts);if(l.poly.getTooltip())l.poly.setTooltipContent(tipText(f));
-  if(src!=='v'&&src!=='m')H.v.forEach((m,i)=>m.setLatLng(f.pts[i]));
+  l.poly.setLatLngs(f.pts);l.casing.setLatLngs(f.pts);if(l.hit)l.hit.setLatLngs(f.pts);if(l.poly.getTooltip())l.poly.setTooltipContent(tipText(f));
+  if(src!=='v'&&src!=='m')H.v.forEach((m,i)=>m.setLatLng(f.pts[isRef(f)?i*2:i]));
+  updateGuide();
   placeHandles(f,src);
   fillInspector(f);
 }
@@ -1542,8 +1580,8 @@ function addMarker(type){
 }
 
 /* ---------- field elements: where am I relative to the shape ---------- */
-const PLACED=['runway','taxi','link','apron','problem'];
-const RECT_ONLY=['runway','taxi','link'];
+const PLACED=['runway','taxi','link','apron','problem','refline'];
+const RECT_ONLY=['runway','taxi','link','refline'];
 /* a = along the heading (-1 near end, 1 far end), b = across (-1 left, 1 right) */
 function pinNow(f,a,b){
   const h=f.ht*Math.PI/180,u=[Math.sin(h),Math.cos(h)],v=[Math.cos(h),-Math.sin(h)];
@@ -1562,13 +1600,13 @@ const SPOTS=[[1,-1,'פינה רחוקה משמאל'],[1,0,'אמצע הקצה ה�
 function openPlace(type,f){
   setDraw(false);if(!f)deselect(true);
   const name=TYPES[type].name,mag=f?Math.round(magOf(f))%360:Math.round(UI.lastMag)%360;
-  const el=$('#shPlace');
+  const el=$('#shPlace'),ref=type==='refline',the=ref?'קו הייחוס':'ה'+name;
   el.innerHTML=head((f?'מיקום מחדש: ':'הוספת ')+name,'shPlace',{icon:type})+`<div class="sh-body">
-    <label class="fld"><span>כיוון מגנטי של ה${name} (3 ספרות)</span><input id="pHdg" type="text" inputmode="numeric" maxlength="3" value="${pad3(mag)}"></label>
+    <label class="fld"><span>כיוון מגנטי של ${the} (3 ספרות)</span><input id="pHdg" type="text" inputmode="numeric" maxlength="3" value="${pad3(mag)}"></label>
     <button class="btn amber" id="pCenter">${svgI('cross')}הצב במרכז המסך</button>
-    <div class="grp-t">או לפי המקום שבו אתה עומד (הפנים לכיוון ${name==='רחבת חנייה'?'הרחבה':'ה'+name})</div>
-    <div class="spots"><span class="arrow">▲ כיוון</span>${SPOTS.map(([a,b,t])=>`<button data-a="${a}" data-b="${b}" aria-label="${t}" style="left:${(b+1)*50}%;top:${(1-a)*50}%"></button>`).join('')}</div>
-    <div class="hint">${me?'לחיצה על נקודה מציבה אותה במיקומך (דיוק ±'+Math.round(me.acc)+' מ׳).':'אין עדיין מיקום GPS. אפשר להציב רק במרכז המסך.'}</div></div>`;
+    <div class="grp-t">או לפי המקום שבו אתה עומד (הפנים לכיוון ${name==='רחבת חנייה'?'הרחבה':the})</div>
+    <div class="spots"><span class="arrow">▲ כיוון</span>${SPOTS.filter(p=>!ref||!p[1]).map(([a,b,t])=>`<button data-a="${a}" data-b="${b}" aria-label="${t}" style="left:${(b+1)*50}%;top:${(1-a)*50}%"></button>`).join('')}</div>
+    </div>`;
   openSheet('shPlace');$('#cross').classList.remove('show');
   const hd=el.querySelector('#pHdg');
   hd.addEventListener('input',()=>{hd.value=hd.value.replace(/\D/g,'');});
@@ -1660,7 +1698,7 @@ function measFill(){
 function measBuild(){
   const rows=M.pts.map((p,i)=>`<div class="ms-pt"><b>${LET(i)}</b><span class="ms-name">נקודה ${LET(i)}</span><button data-del="${i}" aria-label="מחק נקודה">✕</button></div>`+(i<M.pts.length-1?`<div class="ms-seg" id="msSeg${i}"></div>`:'')).join('');
   $('#shMeasure').innerHTML=head('מדידה','shMeasure',{icon:'ruler'})+`<div class="sh-body"><div id="msLive" class="read"></div>
-  <div class="seg"><button id="msCenter">הוסף במרכז</button><button id="msMe">הוסף במיקומי</button></div>${M.pts.length?'':'<div class="hint">לחץ על המפה להוספת נקודה.</div>'}${rows}<div id="msTot" class="read"></div>
+  <div class="seg"><button id="msCenter">הוסף במרכז</button><button id="msMe">הוסף במיקומי</button></div>${M.pts.length?'':''}${rows}<div id="msTot" class="read"></div>
   <button class="btn" id="msClear">נקה הכול</button></div>`;
   measFill();
 }
@@ -1698,8 +1736,8 @@ document.addEventListener('click',e=>{
 
 /* side toolbar: category buttons open a strip of icon buttons next to them */
 const FLY={
-  air:{title:'מסלולי שדה',icon:'plane',label:'שדה',items:[['shape','runway'],['shape','taxi'],['shape','link'],['shape','apron'],['shape','problem'],['shape','free']]},
-  mark:{title:'סימונים',icon:'other',label:'סימון',items:[['mark','pitn'],['mark','bush'],['mark','rock'],['mark','obst'],['mark','topo'],['mark','other']]},
+  air:{title:'מסלולי שדה',icon:'plane',label:'שדה',items:[['shape','refline'],['shape','runway'],['shape','taxi'],['shape','link'],['shape','apron'],['shape','free']]},
+  mark:{title:'סימונים',icon:'other',label:'סימון',items:[['mark','pitn'],['mark','bush'],['mark','rock'],['mark','obst'],['mark','other'],['shape','problem']]},
   soil:{title:'בחינת קרקע',icon:'soilpt',label:'קרקע',items:[['mark','soilpt'],['mark','pitd'],['shape','soilzone'],['gen','gen']]}
 };
 const flyName=(kind,k)=>kind==='shape'?TYPES[k].name:kind==='mark'?MARKS[k].name:'מאפיינים כלליים';
@@ -1731,7 +1769,7 @@ $('#rail').addEventListener('click',e=>{
   if(b.id==='rList'){closeFly();setDraw(false);deselect(true);if(UI.sheet==='shList'){closeSheets();return;}buildList();openSheet('shList');}
 });
 /* type buttons: the row above the toolbar, and the type switch inside a marker's editor */
-const SHORT={pitn:'בור',soilpt:'בדיקה',soilzone:'אזור קרקע',gen:'מאפיינים',taxi:'הסעה'};
+const SHORT={problem:'בעייתי',refline:'קו ייחוס',pitn:'בור',soilpt:'בדיקה',soilzone:'אזור קרקע',gen:'מאפיינים',taxi:'הסעה'};
 const typeBtns=(items,on)=>`<div class="types">${items.map(([kind,k])=>`<button data-kind="${kind}" data-k="${k}" class="${k===on?'on':''}">${svgI(k)}<span>${SHORT[k]||flyName(kind,k)}</span></button>`).join('')}</div>`;
 $('#fly').addEventListener('click',e=>{
   const r=e.target.closest('[data-k]');if(!r)return;
@@ -1752,9 +1790,9 @@ function buildInspector(f){
   const grp=f.kind==='marker'?[FLY.mark,FLY.soil].map(g=>g.items.filter(i=>i[0]==='mark')).find(a=>a.some(i=>i[1]===f.type)):null;
   let b=(grp?typeBtns(grp,f.type):'')+`<label class="fld"><span>שם / תיאור</span><input id="fLabel" value="${esc(f.label)}" autocomplete="off"></label>`;
   if(isSoil(f)){f.soil=f.soil||{};b+=soilFields(f.soil);}
+  if(isRef(f))b+=`<button class="btn" id="fGuide"></button>`;
   if(f.kind==='shape'&&isFree(f)){
-    b+=`<div class="read" id="fRead"></div>
-    <div class="hint">גרור או לחץ על נקודה קטנה באמצע צלע כדי להוסיף קודקוד. עיגולים לבנים: קודקודים. ידית כתומה: הזזה. ידית כחולה: סיבוב.</div>`;
+    b+=`<div class="read" id="fRead"></div>`;
   }else if(f.kind==='shape'){
     if(!RECT_ONLY.includes(f.type))b+=`<div class="seg" id="fShape">
       <button data-shape="rect">מלבן</button><button data-shape="square">ריבוע</button><button data-shape="trap">טרפז</button></div>`;
@@ -1764,12 +1802,9 @@ function buildInspector(f){
       <label class="fld" id="wW2"><span>קדמי (מ׳)</span><input id="fW2" type="number" inputmode="decimal" step="any" min="1"></label>
       <label class="fld"><span>כיוון מגנטי</span><input id="fHdg" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]*" placeholder="000"></label>
     </div>
-    <div class="read" id="fRead"></div>
-    <div class="hint">גרור על המפה: ידית כתומה במרכז להזזה, ידית כחולה לסיבוב, עיגולים לבנים בפינות לעיוות הצורה.</div>`;
+    <div class="read" id="fRead"></div>`;
   }
-  if(f.kind==='draw'){
-    b+=`<div class="sw" id="fColors">${DRAW_COLORS.map(c=>`<button style="--c:${c}" data-col="${c}" class="${c===f.color?'on':''}" aria-label="צבע"></button>`).join('')}</div>`;
-  }
+  b+=swatches(f);
   if(f.kind!=='draw')b+=coordBlock(f);
   b+=`<label class="fld"><span>הערות</span><div class="notes"><textarea id="fNotes" placeholder="הקלד או הכתב בקול">${esc(f.notes)}</textarea><button class="mic" id="fMic" aria-label="הכתבה">${ICON.mic}</button></div></label>
 `;
@@ -1792,7 +1827,14 @@ function buildInspector(f){
     if(!del.classList.contains('arm')){del.classList.add('arm');toast('לחץ שוב על הפח כדי למחוק');armT=setTimeout(()=>del.classList.remove('arm'),3000);return;}
     clearTimeout(armT);removeFeature(f.id);
   });
-  if(f.kind==='draw')q('#fColors').addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(!c)return;f.color=c.dataset.col;LY[f.id].poly.setStyle({color:f.color});el.querySelectorAll('#fColors button').forEach(x=>x.classList.toggle('on',x===c));save();});
+  q('#fColors').addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(!c)return;if(c.dataset.col)f.color=c.dataset.col;else delete f.color;recolor(f);el.querySelectorAll('#fColors button').forEach(x=>x.classList.toggle('on',x===c));save();});
+  const gb=q('#fGuide');if(gb){
+    const paint=()=>{const on=S.guide===f.id;gb.textContent=on?'מרחק ממני: פעיל (לחץ לכיבוי)':'הדלק מרחק ממני מהקו';gb.classList.toggle('amber',!on);};
+    paint();gb.addEventListener('click',()=>{
+      S.guide=S.guide===f.id?null:f.id;paint();save();updateGuide();
+      if(S.guide){el.classList.add('min');if(!me){toast('מאתר מיקום…');startGPS();}}
+    });
+  }
   if(f.kind==='shape'&&!isFree(f)){
     const fs=q('#fShape');if(fs)fs.addEventListener('click',e=>{
       const s=e.target.closest('[data-shape]');if(!s)return;
@@ -1827,16 +1869,16 @@ function fillInspector(f){
   if(!f||f.id!==UI.sel)return;
   const el=$('#shInspect'),q=s=>el.querySelector(s);
   const sub=q('#insSub');
-  if(sub)sub.innerHTML=isFree(f)?areaTxt(f):f.kind==='shape'?`<bdi dir="ltr">${f.shape==='trap'?fmt(f.L)+'×'+fmt(f.W)+'/'+fmt(f.W2):fmt(f.L)+'×'+fmt(f.W)} · ${pad3(magOf(f))}°</bdi>`:esc(f.label);
+  if(sub)sub.innerHTML=isFree(f)?areaTxt(f):f.kind==='shape'?`<bdi dir="ltr">${isRef(f)?fmt(f.L)+' m':f.shape==='trap'?fmt(f.L)+'×'+fmt(f.W)+'/'+fmt(f.W2):fmt(f.L)+'×'+fmt(f.W)} · ${pad3(magOf(f))}°</bdi>`:esc(f.label);
   if(f.kind==='shape'&&isFree(f)){q('#fRead').textContent=`שטח ${areaTxt(f)} · היקף ${Math.round(perimOf(f.pts)).toLocaleString('he-IL')} מ׳ · ${f.pts.length} קודקודים`;}
   else if(f.kind==='shape'){
     const set=(s,v)=>{const i=q(s);if(i&&document.activeElement!==i)i.value=v;};
     set('#fL',fmt(f.L));set('#fW',fmt(f.W));set('#fW2',fmt(f.W2));set('#fHdg',pad3(magOf(f)));
     el.querySelectorAll('#fShape button').forEach(b=>b.classList.toggle('on',b.dataset.shape===f.shape));
     q('#lL').textContent=f.shape==='square'?'צלע (מ׳)':'אורך (מ׳)';
-    q('#wW').hidden=f.shape==='square';
+    q('#wW').hidden=f.shape==='square'||isRef(f);
     q('#wW2').hidden=f.shape!=='trap';
-    q('#fRead').textContent=`שטח ${Math.round(areaOf(f.pts)).toLocaleString('he-IL')} מ״ר`+(f.pin?' · הנקודה שבה עמדת נשארת קבועה בשינוי מידות וכיוון.':'')+(f.edited?' · הצורה נערכה ידנית. שינוי מידות יחזיר אותה לצורה הרגילה.':'');
+    q('#fRead').textContent=(isRef(f)?`כיוון הפוך ${pad3(magOf(f)+180)}°`:`שטח ${Math.round(areaOf(f.pts)).toLocaleString('he-IL')} מ״ר`)+(f.edited?' · הצורה נערכה ידנית. שינוי מידות יחזיר אותה לצורה הרגילה.':'');
   }
   if(f.kind!=='draw')fillCoord(f);
 }
@@ -1856,6 +1898,7 @@ function cornerNames(f){
 }
 function refPoints(f){
   if(f.kind==='marker')return [{id:'p',name:'הנקודה',ll:f.c}];
+  if(isRef(f))return [{id:'a',name:'תחילת הקו',ll:f.pts[0]},{id:'c',name:'אמצע הקו',ll:cen(f.pts)},{id:'b',name:'סוף הקו',ll:f.pts[2]}];
   if(isFree(f))return [{id:'c',name:'מרכז הצורה',ll:cen(f.pts)},...f.pts.map((p,i)=>({id:'v'+i,name:'קודקוד '+(i+1),ll:p}))];
   const {nw,ne,sw,se}=cornerNames(f);
   return [
@@ -1878,18 +1921,17 @@ function setRef(f,id,ll){
 function coordBlock(f){
   const refs=refPoints(f);
   return `<div class="grp-t" id="cTitle"></div>
-  <div class="coord-now"><span class="mono" id="cNow"></span><button class="mini" id="cCopy">העתק</button></div>
-  <details class="allp"><summary>עריכת נ״צ</summary>
-  <div style="display:flex;flex-direction:column;gap:10px">
+  <div class="coord-now"><span class="mono" id="cNow"></span><span class="row"><button class="mini ico" id="cCopy" aria-label="העתק נ״צ" title="העתק נ״צ">${ICON.copy}</button><button class="mini ico" id="cEdit" aria-label="עריכת נ״צ" title="עריכת נ״צ" aria-expanded="false">${ICON.edit}</button></span></div>
+  <div id="cBox" hidden style="display:flex;flex-direction:column;gap:10px">
   <label class="fld"><span>נקודת ייחוס</span><select id="cRef">${refs.map(r=>`<option value="${r.id}"${r.id==='c'?' selected':''}>${r.name}</option>`).join('')}</select></label>
-  <div class="grid2">
+  <div class="dims">
     <label class="fld"><span id="cL1"></span><input id="cI1" type="text" autocomplete="off"></label>
     <label class="fld"><span id="cL2"></span><input id="cI2" type="text" autocomplete="off"></label>
-    <label class="fld" id="cW3" style="grid-column:1/-1"><span>אזור UTM (למשל 36R)</span><input id="cI3" type="text" autocomplete="off" maxlength="3"></label>
+    <label class="fld" id="cW3" style="flex:0 0 68px"><span>אזור</span><input id="cI3" type="text" autocomplete="off" maxlength="3"></label>
   </div>
   <div class="row"><button class="btn grow amber" id="cSet">קבע את הנקודה הזו</button><button class="btn" id="cMe">${ICON.pin}מלא ממיקומי</button></div>
   <div class="grp-t">כל הנקודות</div><div id="cAll"></div>
-  </div></details>`;
+  </div>`;
 }
 const CF_HINT={utm:'UTM על בסיס דאטום WGS84.',wgs:'WGS84 במעלות עשרוניות.',itm:'ITM (רשת ישראל החדשה) על בסיס דאטום ישראל 1993.',dms:'WGS84 במעלות, דקות ושניות. אפשר להזין גם מעלות עשרוניות.'};
 function fillCoord(f,force){
@@ -1910,6 +1952,7 @@ function wireCoord(f){
   const el=$('#shInspect'),q=s=>el.querySelector(s);if(!q('#cRef'))return;
   q('#cRef').addEventListener('change',()=>fillCoord(f,true));
   q('#cCopy').addEventListener('click',()=>copyText(q('#cNow').textContent));
+  q('#cEdit').addEventListener('click',()=>{const b=q('#cBox');b.hidden=!b.hidden;q('#cEdit').classList.toggle('on',!b.hidden);q('#cEdit').setAttribute('aria-expanded',String(!b.hidden));if(!b.hidden)b.scrollIntoView({block:'nearest',behavior:'smooth'});});
   q('#cMe').addEventListener('click',()=>{
     if(!me){toast('עדיין אין מיקום GPS.');return;}
     const v=coordInputs(me.ll,curCf());q('#cI1').value=v[0];q('#cI2').value=v[1];q('#cI3').value=v[2]||'';
@@ -2052,8 +2095,8 @@ function buildList(){
   const vis=S.features;
   const items=vis.map(f=>{
     let name=f.label,sub='',c='#999',dot='';
-    if(f.kind==='shape'){c=TYPES[f.type].stroke;sub=isFree(f)?areaTxt(f):`${fmt(f.L)}×${fmt(f.W)} מ׳ · ${pad3(magOf(f))}°`;}
-    if(f.kind==='marker'){c=MARKS[f.type].color;dot='dot';sub=MARKS[f.type].name;}
+    if(f.kind==='shape'){c=colorOf(f);sub=isFree(f)?areaTxt(f):isRef(f)?`${fmt(f.L)} מ׳ · ${pad3(magOf(f))}°`:`${fmt(f.L)}×${fmt(f.W)} מ׳ · ${pad3(magOf(f))}°`;}
+    if(f.kind==='marker'){c=colorOf(f);dot='dot';sub=MARKS[f.type].name;}
     if(f.kind==='draw'){c=f.color;sub='שרטוט חופשי';}
     if(isSoil(f)&&soilSummary(f.soil))sub=soilSummary(f.soil);
     if(f.notes)sub+=' · '+f.notes.slice(0,40);
@@ -2075,7 +2118,7 @@ function buildMenu(){
     <label class="fld"><span>שם המנחת</span><input id="mName" value="${esc(S.name)}" autocomplete="off"></label>
     <div class="grp-t">פורמט נ״צ (לכל האפליקציה)</div>
     <div class="seg" id="mCf">${CFS.map(c=>`<button data-cf="${c}" class="${c===curCf()?'on':''}">${CF_NAME[c]}</button>`).join('')}</div>
-    <div class="hint">${CF_HINT[curCf()]}</div>
+    
     ${OFF.list.map(m=>`<div class="coord-now" style="font-size:14px"><span><b>${esc(m.name)}</b><br><small>${m.type==='vector'?'מפה':'תצלום'} · ${m.size<1048576?Math.round(m.size/1024)+' KB':Math.round(m.size/1048576)+' MB'}</small></span><span class="row"><button class="mini" data-offshow="${m.id}">הצג</button><button class="mini" data-offdel="${m.id}">מחק</button></span></div>`).join('')}
     <button class="btn" id="mMap">${ICON.open}הוסף קובץ מפה (PMTiles)</button>
     <div class="grp-t">דוח מנחת (קובץ Word)</div>
@@ -2086,8 +2129,8 @@ function buildMenu(){
     <button class="btn" id="mSave">${ICON.save}שמור לקובץ במכשיר</button>
     <button class="btn" id="mLoad">${ICON.open}טען מנחת מקובץ</button>
     <button class="btn" id="mLib">${ICON.open}ספריית מנחתים</button>
-    <div class="hint">כל המנחתים נשמרים אוטומטית בספרייה במכשיר הזה בלבד. כדי להעביר לאחר, שלח את הקובץ והוא יטען אותו כאן ויוכל להמשיך לערוך.</div>
-    <div class="hint" style="text-align:center"><bdi dir="ltr">Touchdown 1.12</bdi></div>
+    
+    <div class="hint" style="text-align:center"><bdi dir="ltr">Touchdown 1.21</bdi></div>
   </div>`;
   const q=s=>$('#shMenu').querySelector(s);
   q('#mName').addEventListener('input',e=>{S.name=e.target.value||'מנחת';$('#projText').textContent=S.name;save();});
@@ -2246,7 +2289,7 @@ function docxBlob(body,images){
 const jpegBytes=url=>{const s=atob(url.split(',')[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;};
 const loadImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
 const merc=(ll,z)=>{const n=256*Math.pow(2,z),s=Math.sin(ll[0]*Math.PI/180);return [(ll[1]+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];};
-const CLEAN={runway:'#1b1b1b',link:'#0277bd',taxi:'#a66f00',apron:'#6a3fb5',problem:'#c62828',free:'#1f7a4d',soilzone:'#8a5a22'};
+const CLEAN={runway:'#1b1b1b',link:'#0277bd',taxi:'#a66f00',apron:'#6a3fb5',problem:'#c62828',free:'#1f7a4d',soilzone:'#8a5a22',refline:'#b35900'};
 function diagramFrame(W,H){
   const pts=[];S.features.forEach(f=>{if(f.pts)pts.push(...f.pts);else if(f.c)pts.push(f.c);});
   const lats=pts.map(p=>p[0]),lngs=pts.map(p=>p[1]);
@@ -2289,10 +2332,11 @@ async function diagram(withBg,num){
   const badge=(x,y,n,color)=>{g.beginPath();g.arc(x,y,22,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=5;g.strokeStyle=color;g.stroke();g.fillStyle='#000';g.font='700 24px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+1);};
   g.lineJoin=g.lineCap='round';
   S.features.filter(f=>f.kind!=='marker').forEach(f=>{
-    const color=f.kind==='draw'?(f.color==='#ffffff'&&!withBg?'#444':f.color):withBg?TYPES[f.type].stroke:CLEAN[f.type];
+    const own=f.color==='#ffffff'&&!withBg?'#444':f.color;
+    const color=own||(withBg?TYPES[f.type].stroke:CLEAN[f.type]);
     path(f.pts,f.kind==='shape');
     if(f.kind==='shape'){g.globalAlpha=withBg?.25:.14;g.fillStyle=color;g.fill();g.globalAlpha=1;g.setLineDash(TYPES[f.type].dash?[18,12]:[]);}
-    if(withBg){g.lineWidth=9;g.strokeStyle='rgba(11,22,32,.6)';g.stroke();}
+    if(withBg||color==='#ffd23f'){g.lineWidth=9;g.strokeStyle=color==='#111111'?'rgba(255,255,255,.8)':'rgba(11,22,32,.6)';g.stroke();}
     g.lineWidth=withBg?5:4;g.strokeStyle=color;g.stroke();g.setLineDash([]);
   });
   const used=[];
@@ -2300,7 +2344,7 @@ async function diagram(withBg,num){
     const q=F.px(f.kind==='marker'?f.c:f.kind==='shape'?cen(f.pts):f.pts[0]);
     while(used.some(u=>Math.hypot(u[0]-q[0],u[1]-q[1])<46))q[0]+=48;   // numbers never hide each other
     used.push(q.slice());
-    badge(q[0],q[1],num.get(f.id),f.kind==='marker'?MARKS[f.type].color:f.kind==='shape'?CLEAN[f.type]:'#444');
+    badge(q[0],q[1],num.get(f.id),f.color&&f.color!=='#ffffff'?f.color:f.kind==='marker'?MARKS[f.type].color:f.kind==='shape'?CLEAN[f.type]:'#444');
   });
   // north arrow and scale bar
   g.fillStyle='rgba(255,255,255,.88)';g.fillRect(F.W-110,20,90,120);
@@ -2320,7 +2364,7 @@ async function buildReport(){
   const H1=t=>wp(t,{style:'Heading1'}),H2=t=>wp(t,{style:'Heading2'}),none=wp('לא נרשם');
   const hdg=f=>{const m=magOf(f);return RECT_ONLY.includes(f.type)?pad3(m)+'° / '+pad3(m+180)+'°':pad3(m)+'°';};
   const nm=f=>f.label||(f.kind==='shape'?TYPES[f.type].name:f.kind==='marker'?MARKS[f.type].name:'שרטוט');
-  const shapes=S.features.filter(f=>f.kind==='shape'&&f.type!=='soilzone'),soil=S.features.filter(isSoil),marks=S.features.filter(f=>f.kind==='marker'&&!isSoil(f)),draws=S.features.filter(f=>f.kind==='draw');
+  const refs=S.features.filter(isRef),shapes=S.features.filter(f=>f.kind==='shape'&&f.type!=='soilzone'&&!isRef(f)),soil=S.features.filter(isSoil),marks=S.features.filter(f=>f.kind==='marker'&&!isSoil(f)),draws=S.features.filter(f=>f.kind==='draw');
   const all=[];S.features.forEach(f=>{if(f.pts)all.push(...f.pts);else all.push(f.c);});
   const centre=mid([Math.min(...all.map(p=>p[0])),Math.min(...all.map(p=>p[1]))],[Math.max(...all.map(p=>p[0])),Math.max(...all.map(p=>p[1]))]);
   let b=wp('דוח מנחת: '+S.name,{style:'Title'});
@@ -2338,6 +2382,7 @@ async function buildReport(){
       if(f.notes)b+=wp('הערות: '+f.notes);
     });
   }else b+=none;
+  if(refs.length)b+=H2('קווי ייחוס')+wtable([600,1700,1100,1500,2350,2350],refs.map(f=>[String(num.get(f.id)),nm(f),fmt(f.L),hdg(f),cs(f.pts[0]),cs(f.pts[2])]),['#','שם','אורך (מ׳)','כיוון מגנטי','תחילה','סוף']);
   b+=H1('4. בדיקות קרקע');
   if(soil.length)soil.forEach(f=>{
     const s=f.soil||{};
@@ -2393,6 +2438,64 @@ async function makeReport(share){
   finally{reporting=false;}
 }
 
+/* ---------- live distance from a reference line ---------- */
+const GL=L.layerGroup().addTo(map);
+const dTxt=d=>d<100?d.toFixed(1):String(Math.round(d));
+function guideCalc(f,p){
+  const a=mid(f.pts[0],f.pts[1]),u=loc(a,mid(f.pts[3],f.pts[2])),q=loc(a,p),len=Math.hypot(u[0],u[1]);
+  if(len<.5)return null;
+  const along=(q[0]*u[0]+q[1]*u[1])/len,side=(u[0]*q[1]-u[1]*q[0])/len;   // side > 0: left of the line's direction
+  return {d:Math.abs(side),left:side>0,along,len,foot:off(a,u[0]/len*along,u[1]/len*along),a};
+}
+/* a point on the segment a-b, kept inside the part of it that is now on screen */
+function labelAt(a,b,t){
+  const A=map.latLngToContainerPoint(a),B=map.latLngToContainerPoint(b),z=map.getSize(),dx=B.x-A.x,dy=B.y-A.y;
+  const sh=document.querySelector('.sheet.open'),top=$('#top').getBoundingClientRect().bottom+30;
+  const bottom=(sh?innerHeight-sh.offsetHeight:$('#rail').getBoundingClientRect().top)-30;
+  let lo=0,hi=1;
+  [[A.x,dx,80,z.x-80],[A.y,dy,top,bottom]].forEach(([p,d,min,max])=>{
+    if(Math.abs(d)<1e-6){if(p<min||p>max)hi=-1;return;}
+    const t1=(min-p)/d,t2=(max-p)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));
+  });
+  t=Math.max(0,Math.min(1,t));
+  if(lo<=hi)t=Math.max(lo,Math.min(hi,t));
+  return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+}
+/* text runs along the given line, always on its under side, and never upside down */
+function alongLine(at,a,b,html){
+  const A=map.latLngToContainerPoint(a),B=map.latLngToContainerPoint(b);
+  let ang=Math.atan2(B.y-A.y,B.x-A.x)*180/Math.PI;
+  if(ang>90)ang-=180;if(ang<=-90)ang+=180;
+  const mk=L.marker(at,{icon:L.divIcon({className:'glbl',html:`<span>${html}</span>`,iconSize:[0,0]}),interactive:false,keyboard:false,zIndexOffset:700}).addTo(GL);
+  const el=mk.getElement().firstChild,r=ang*Math.PI/180;
+  // a line too short to hold the text would put it on my location dot: move it past the far end
+  const len=A.distanceTo(B),w=el.offsetWidth,dir=(B.x-A.x)*Math.cos(r)+(B.y-A.y)*Math.sin(r)<0?-1:1;
+  const shift=b===a||len>=w+36?0:dir*(len/2+w/2+6);
+  el.style.transform=`translate(-50%,-50%) rotate(${ang}deg) translate(${shift}px,${el.offsetHeight/2+4}px)`;
+}
+function updateGuide(){
+  GL.clearLayers();
+  const f=S.guide&&S.features.find(x=>x.id===S.guide);
+  Object.keys(LY).forEach(id=>{const tt=LY[id].hit&&LY[id].poly.getTooltip();if(tt)tt.setOpacity(f&&f.id===id?0:.9);});
+  if(!f||isHidden(f))return;
+  const a=mid(f.pts[0],f.pts[1]),b=mid(f.pts[3],f.pts[2]),g=me&&guideCalc(f,me.ll);
+  let main=me?'הקו קצר מדי':'אין מיקום',sub='',t=.5;
+  if(g){
+    const age=Math.round((Date.now()-me.t)/1000);
+    const past=g.along<0?`לפני תחילת הקו ב-${dTxt(-g.along)} מ׳`:g.along>g.len?`אחרי סוף הקו ב-${dTxt(g.along-g.len)} מ׳`:'';
+    main=g.d<1?'על הקו':dTxt(g.d)+' מ׳';
+    sub=[past,age>10?`מיקום מלפני ${age} שנ׳`:''].filter(Boolean).join(' · ');
+    t=g.along/g.len;
+    if(g.d>=1)L.polyline([me.ll,g.foot],{color:'#ffffff',weight:3,dashArray:'3 7',interactive:false}).addTo(GL);
+    if(past)L.polyline([g.along<0?a:b,g.foot],{color:colorOf(f),weight:2,opacity:.7,dashArray:'2 8',interactive:false}).addTo(GL);
+  }
+  // the text belongs to the dashed distance line; when standing on the reference line there is none
+  const [p,q]=g&&g.d>=1?[me.ll,g.foot]:[a,b];
+  alongLine(labelAt(p,q,g&&g.d>=1?.5:t),p,q,main+(sub?`<small>${sub}</small>`:''));
+}
+map.on('moveend zoomend resize',()=>{if(S.guide)updateGuide();});
+setInterval(()=>{if(S.guide)updateGuide();},3000);
+
 /* ---------- GPS ---------- */
 let meDot=null,meAcc=null,firstFix=true,framed=false;
 function gpsChip(txt,cls){const g=$('#gps');g.className='pill '+(cls||'');g.querySelector('span').textContent=txt;}
@@ -2407,13 +2510,14 @@ function gpsHelp(code){
 }
 function onPos(pos){
   const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;
-  me={ll,acc};gpsMsg='';
+  me={ll,acc,t:Date.now()};gpsMsg='';
   if(!meDot){
     meAcc=L.circle(ll,{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1,interactive:false}).addTo(map);
     meDot=L.marker(ll,{icon:L.divIcon({className:'',html:'<span class="me"></span>',iconSize:[18,18],iconAnchor:[9,9]}),interactive:false,keyboard:false,zIndexOffset:-100}).addTo(map);
   }else{meDot.setLatLng(ll);meAcc.setLatLng(ll);meAcc.setRadius(acc);}
   gpsChip('±'+Math.round(acc)+' מ׳',acc<=10?'ok':acc<=30?'mid':'bad');
   updateMeBox();
+  updateGuide();
   if(firstFix){firstFix=false;if(!framed)map.setView(ll,17);}
 }
 function onGpsErr(err){
@@ -2435,7 +2539,7 @@ function updateMeBox(){
 }
 $('#gps').addEventListener('click',()=>{
   if(!me){toast(gpsMsg||'מאתר מיקום…');startGPS();return;}
-  const b=$('#meBox');b.hidden=!b.hidden;updateMeBox();
+  const b=$('#meBox');b.hidden=!b.hidden;updateMeBox();updateGuide();
 });
 $('#meCopy').addEventListener('click',()=>{if(me)copyText($('#meTxt').textContent);});
 // some browsers only show the location prompt after a tap
@@ -2446,7 +2550,7 @@ function buildGeneral(){
   const g=S.general=S.general||{air:{},area:{},land:{}};
   const blocks=[['air','המנחת כולו'],['area','האזור'],['land','יחידת הנוף']];
   blocks.forEach(([k])=>{g[k]=g[k]||{};});
-  $('#shGen').innerHTML=head('מאפיינים כלליים','shGen')+`<div class="sh-body"><div class="hint">רשום רק מה שרלוונטי. כל השדות רשות.</div>`+
+  $('#shGen').innerHTML=head('מאפיינים כלליים','shGen')+`<div class="sh-body">`+
     blocks.map(([k,t])=>`<details class="gen" data-g="${k}"><summary>${t}</summary><div class="gen-b">${soilFields(g[k])}
       <label class="fld"><span>הערות</span><div class="notes"><textarea data-n placeholder="הקלד או הכתב בקול">${esc(g[k].notes||'')}</textarea><button class="mic" data-mic aria-label="הכתבה">${ICON.mic}</button></div></label></div></details>`).join('')+`</div>`;
   blocks.forEach(([k])=>{
